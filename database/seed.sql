@@ -26,3 +26,7 @@ VALUES
 SELECT setval(pg_get_serial_sequence('customers', 'id'), (SELECT MAX(id) FROM customers));
 SELECT setval(pg_get_serial_sequence('recipients', 'id'), (SELECT MAX(id) FROM recipients));
 SELECT setval(pg_get_serial_sequence('transfers', 'id'), (SELECT MAX(id) FROM transfers));
+
+-- Customer 4 intentionally has no transfers.
+INSERT INTO customers (full_name, email)
+VALUES ('Tendai Muchengeti', 'tendai@example.com');

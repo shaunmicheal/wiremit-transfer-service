@@ -16,15 +16,17 @@ ORDER BY t.created_at ASC;
 
 
 -- B. Total transfer amounts and fees per customer for the current month.
+-- LEFT JOIN includes customers with no transfers this month.
 SELECT
     c.id AS customer_id,
     c.full_name AS customer_name,
     COALESCE(SUM(t.amount), 0)::NUMERIC(12, 2) AS total_amount,
     COALESCE(SUM(t.fee), 0)::NUMERIC(12, 2) AS total_fees
 FROM customers c
-JOIN transfers t ON t.customer_id = c.id
-WHERE t.created_at >= DATE_TRUNC('month', CURRENT_TIMESTAMP)
-  AND t.created_at < DATE_TRUNC('month', CURRENT_TIMESTAMP) + INTERVAL '1 month'
+LEFT JOIN transfers t
+    ON t.customer_id = c.id
+    AND t.created_at >= DATE_TRUNC('month', CURRENT_TIMESTAMP)
+    AND t.created_at < DATE_TRUNC('month', CURRENT_TIMESTAMP) + INTERVAL '1 month'
 GROUP BY c.id, c.full_name
 ORDER BY total_amount DESC, c.id ASC;
 
